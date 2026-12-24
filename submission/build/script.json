@@ -1,0 +1,32 @@
+[
+ {"scene":"title","pre":0.6,"lines":[
+  ["This is Friday Bags, by Aayush Shah. It's a Middle and High School division entry for Cosmo Hacks 2026.",0.9]]},
+ {"scene":"problem","pre":0.3,"lines":[
+  ["Many schools send food home on Fridays, with students who might not have enough to eat over the weekend.",0.35],
+  ["Volunteers pack those bags from whatever was donated.",0.35],
+  ["But the shelf never matches the bags. One student can't have milk. Another has no stove. And some foods always run out.",0.9]]},
+ {"scene":"shelf","pre":0.3,"lines":[
+  ["Here's a made-up week. Each food has a count, what it contains, and a use-by date.",0.4],
+  ["There are thirty bags to fill, and seven of them have limits. They're numbers, not names, so no list of students ends up in an app.",0.7]]},
+ {"scene":"plan","pre":0.2,"lines":[
+  ["Friday Bags works out every bag. Nineteen can be full. The yellow ones are short, and the dashed boxes show what's missing.",0.4],
+  ["Bag nine can't have milk, so nothing in it contains milk.",0.6],
+  ["Bag seventeen goes to a home with no stove or can opener. Nothing in it needs either one.",0.8]]},
+ {"scene":"ask","pre":0.2,"lines":[
+  ["Then comes the most useful part. Instead of just asking people to donate food, it says exactly what to ask for.",0.4],
+  ["One breakfast item without milk or wheat. Eight snacks of any sort. And three snacks that are safe for the bags with limits.",0.4],
+  ["Bring those, in foods that aren't already on the shelf, and every bag is full.",0.6],
+  ["If the rice cakes run out, the plan and the request both change right away.",1.0]]},
+ {"scene":"pack","pre":0.2,"lines":[
+  ["On packing day, print a card for each bag, and pack.",1.2],
+  ["Then mark the week as packed. The shelf counts go down, and bags that came up short are first in line next week.",0.9]]},
+ {"scene":"how","pre":0.3,"lines":[
+  ["Here's how it was built. Every bag asks for one item at a time. If nothing suitable is left, the solver looks for a chain of swaps between other bags, without making any of them smaller.",0.35],
+  ["That gives the fairest possible split. The tests compare it with every possible packing, on six hundred small cases.",0.35],
+  ["A separate check goes over each plan again before anyone packs it.",0.35],
+  ["It's plain JavaScript with no libraries, and nothing is uploaded.",0.9]]},
+ {"scene":"end","pre":0.3,"lines":[
+  ["No real packing group has used it yet, so that comes next. And it only knows what someone ticks, so you still have to read every label.",0.4],
+  ["Friday Bags was made with Claude Code, which proposed the idea, wrote the code, and produced this video. The app itself uses no AI.",0.4],
+  ["Thanks for watching.",1.4]]}
+]
