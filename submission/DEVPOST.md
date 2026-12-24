@@ -10,6 +10,8 @@
 
 **Links:** https://aayush10shah-tech.github.io/friday-bags/ · https://github.com/aayush10shah-tech/friday-bags
 
+**Video:** https://youtu.be/WCGKcELfiI0
+
 ## Description (Markdown)
 
 ## Inspiration

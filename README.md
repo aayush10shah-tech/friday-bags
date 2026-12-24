@@ -6,6 +6,8 @@ Friday Bags takes what's on the shelf and works out what goes in each bag. It sp
 
 ![The plan: 30 bags, what is missing and what to ask for](submission/screenshots/01-plan.png)
 
+**Watch the demo (2:22): https://youtu.be/WCGKcELfiI0**
+
 Built for GenHacks 2026.
 
 ## Run it
