@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Friday Bags</title>
+<meta name="description" content="Split donated food fairly across weekend bags, around allergies, and see exactly what to ask donors for.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M6 8l3-4 3 4 4-4 4 4 3-4 3 4v21H6z' fill='%231e6b4a'/%3E%3Cpath d='M11 18l4 4 7-8' fill='none' stroke='%23ffcf33' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#plan">Skip to the plan</a>
+<header class="top">
+  <div>
+    <h1>Friday Bags</h1>
+    <p>Split donated food fairly across weekend bags, around allergies, and see exactly what to ask donors for.</p>
+  </div>
+  <label class="field">Packing day <input type="date" id="packDate"></label>
+</header>
+
+<div class="notice" id="sampleNote" hidden>
+  <span>This is a made-up sample week, so you can look around.</span>
+  <button type="button" id="startOwn">Clear it and start mine</button>
+</div>
+
+<main>
+  <div class="setup">
+    <section aria-labelledby="h-shelf">
+      <div class="head">
+        <h2 id="h-shelf">What’s on the shelf</h2>
+        <div class="actions">
+          <button type="button" class="quiet" id="importBtn">Open CSV</button>
+          <button type="button" class="quiet" id="exportBtn">Save CSV</button>
+          <input type="file" id="importFile" accept=".csv,text/csv" hidden>
+        </div>
+      </div>
+      <div id="shelf"></div>
+      <button type="button" id="addItem">Add food</button>
+    </section>
+
+    <section aria-labelledby="h-bags">
+      <h2 id="h-bags">Who we’re packing for</h2>
+      <p class="hint">Use bag numbers only. Keep names on paper at school.</p>
+      <label class="field">Number of bags <input type="number" id="bagCount" min="0" max="300" inputmode="numeric"></label>
+      <h3>Bags with limits</h3>
+      <div id="limits"></div>
+      <button type="button" id="addLimit">Add a bag with limits</button>
+      <h3>What goes in each bag</h3>
+      <div id="menu" class="menu"></div>
+      <label class="check"><input type="checkbox" id="allowTwo"> Allow two of the same food in a bag</label>
+    </section>
+  </div>
+
+  <section id="plan" class="plan" aria-labelledby="h-plan" tabindex="-1">
+    <h2 id="h-plan">The plan</h2>
+    <p id="headline" class="headline" role="status"></p>
+    <p id="safety" class="safety"></p>
+    <div id="ask" class="ask"></div>
+    <div id="bagGrid" class="grid"></div>
+    <div id="bagDetail" class="detail" aria-live="polite"></div>
+    <div id="skipped"></div>
+    <div class="actions">
+      <button type="button" id="printCards">Print bag cards</button>
+      <button type="button" id="printPull">Print shelf sheet</button>
+      <button type="button" class="quiet" id="finish">Mark this week packed</button>
+      <button type="button" class="quiet" id="undo" hidden>Undo last week</button>
+    </div>
+    <p class="hint" id="owedNote"></p>
+  </section>
+</main>
+
+<footer>
+  <p><strong>Read every label.</strong> Friday Bags only knows what you tick. It can’t see recipe changes or “may contain” warnings, and it isn’t medical advice.</p>
+  <p>Everything stays in this browser. Nothing is uploaded.</p>
+</footer>
+
+<div id="print" aria-hidden="true"></div>
+<script src="solver.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
