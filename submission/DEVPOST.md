@@ -1,10 +1,10 @@
-# Devpost fields: Friday Bags (Cosmo Hacks 2026)
+# Devpost fields: Friday Bags (GenHacks 2026)
 
 **Title:** Friday Bags
 
 **Tagline:** Split donated food fairly across weekend bags, around allergies, and see exactly what to ask donors for.
 
-**Division:** Middle/High School
+**Track:** Healthcare & Environmental
 
 **Built with:** javascript, html, css, node.js, github-pages, playwright, ffmpeg, kokoro-tts, claude-code
 
@@ -47,7 +47,7 @@ Fairness needs a definition before it can be tested. Ours is: no bag can get mor
 No real packing group has used it yet, so that comes first. After that, balancing nutrition as well as item counts. It only knows what someone ticks, so volunteers still have to read every label.
 
 ## Built during the event; what we did not write
-All of the app was written during Cosmo Hacks (from Dec 23, 2026). Reused from earlier projects: the GitHub Pages workflow and the demo-video capture and narration scripts. The app uses no libraries. Demo narration: Kokoro TTS (local). The sample week is made up. The "no stove, no can opener" limits follow [advice from Mississippi State University Extension](https://extension.msstate.edu/publications/happyhealthy-fact-sheet-backpack-food-programs).
+All of the app was written during GenHacks (from Dec 23, 2026). Reused from earlier projects: the GitHub Pages workflow and the demo-video capture and narration scripts. The app uses no libraries. Demo narration: Kokoro TTS (local). The sample week is made up. The "no stove, no can opener" limits follow [advice from Mississippi State University Extension](https://extension.msstate.edu/publications/happyhealthy-fact-sheet-backpack-food-programs).
 
 ## AI statement
 This project was made by Aayush Shah with the assistance of Claude Code. Claude was used to propose the idea, write the code and tests, and draft the write-up and demo video, which has a synthetic voice. The app itself uses no AI.

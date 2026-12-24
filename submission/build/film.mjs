@@ -6,12 +6,12 @@ import { readFileSync, writeFileSync, mkdirSync, rmSync } from 'node:fs';
 const base = process.env.BASE ?? 'http://localhost:8765/';
 const tl = JSON.parse(readFileSync('work/timeline.json', 'utf8'));
 const S = Object.fromEntries(tl.scenes.map((s) => [s.scene, s]));
-const W = 1600, H = 900;
+const W = 1280, H = 720, DPR = 1.5;
 rmSync('work/frames', { recursive: true, force: true });
 mkdirSync('work/frames', { recursive: true }); mkdirSync('../screenshots', { recursive: true });
 
 const b = await chromium.launch({ channel: 'chrome' });
-const c = await b.newContext({ viewport: { width: W, height: H }, colorScheme: 'light' });
+const c = await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: DPR, colorScheme: 'light' });
 const p = await c.newPage();
 const cdp = await c.newCDPSession(p);
 const frames = [];
@@ -29,6 +29,10 @@ await p.addStyleTag({ content: `
   .top, .notice { display: none !important; }
   main { padding-bottom: 130px; }
   .plan { max-height: calc(100vh - 110px) !important; }
+  body.focus .setup { display: none; }
+  body.focus main { grid-template-columns: 1fr; }
+  body.focus .plan { position: static; }
+  #cap, #card, #sheet { zoom: .8; }
   #cap { position: fixed; z-index: 30; left: 50%; bottom: 20px; transform: translateX(-50%); width: max-content; max-width: 1320px; background: #14302a; color: #fff; font: 600 27px/1.35 "Segoe UI", sans-serif; padding: 10px 24px; text-align: center; text-wrap: balance; }
   #cap:empty { display: none; }
   #card { position: fixed; inset: 0; z-index: 20; background: #1e6b4a; color: #fff; font-family: Bahnschrift, sans-serif; font-stretch: 85%; display: flex; flex-direction: column; justify-content: center; gap: 30px; padding: 60px 110px 130px; border-top: 22px solid #ffcf33; }
@@ -63,6 +67,7 @@ const scrollPage = (sel) => p.evaluate((q) => {
   const el = q && document.querySelector(q);
   window.scrollTo({ top: el ? el.getBoundingClientRect().top + scrollY - 20 : 0, behavior: 'smooth' });
 }, sel);
+const focus = (on) => p.evaluate((v) => { document.body.classList.toggle('focus', v); window.scrollTo(0, 0); document.getElementById('plan').scrollTo(0, 0); }, on);
 const bag = (n) => p.evaluate((k) => document.querySelectorAll('.bag')[k - 1].click(), n);
 const shot = async (name) => {
   await p.evaluate(() => { const x = document.getElementById('cap'); if (x) x.style.visibility = 'hidden'; });
@@ -91,8 +96,8 @@ let t0 = 0;
 const at = async (t) => { const w = t0 + t * 1000 - performance.now(); if (w > 0) await p.waitForTimeout(w); };
 const line = (scene, i) => S[scene].lines[i].start;
 
-await card('<h1>Friday Bags</h1><div class="sub">Split donated food fairly across weekend bags, and know exactly what to ask for.</div><div class="by">Aayush Shah &nbsp; Middle/High School division &nbsp; Cosmo Hacks 2026</div>');
-await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W, maxHeight: H });
+await card('<h1>Friday Bags</h1><div class="sub">Split donated food fairly across weekend bags, and know exactly what to ask for.</div><div class="by">Aayush Shah</div>');
+await cdp.send('Page.startScreencast', { format: 'jpeg', quality: 92, maxWidth: W * DPR, maxHeight: H * DPR });
 await p.waitForTimeout(400);
 t0 = performance.now(); const wall0 = Date.now() / 1000;
 await p.evaluate((list) => {
@@ -107,16 +112,16 @@ for (let i = 0; i < 3; i++) { await at(line('problem', i)); await reveal(i); }
 await at(S.shelf.start); await drop('card'); await hl('#shelf');
 await at(line('shelf', 1)); await hl(''); await scrollPage('[aria-labelledby=h-bags]'); await p.waitForTimeout(700); await hl('#limits'); await shot('02-limits');
 
-await at(S.plan.start); await hl(''); await scrollPage(''); await scrollPlan('#headline');
+await at(S.plan.start); await hl(''); await focus(true); await scrollPlan('');
 await at(line('plan', 0) + 0.8); await shot('01-plan'); await scrollPlan('#bagGrid');
 await at(line('plan', 0) + 3.4); await hl('.bag.short');
 await at(line('plan', 1)); await bag(9); await hl('.bag:nth-child(9), #bagDetail'); await p.waitForTimeout(300); await shot('03-bag-no-milk');
 await at(line('plan', 2)); await bag(17); await hl('.bag:nth-child(17), #bagDetail');
 
-await at(S.ask.start); await hl(''); await scrollPlan('#headline');
+await at(S.ask.start); await hl(''); await scrollPlan('');
 await at(line('ask', 1)); await hl('#ask'); await p.waitForTimeout(200); await shot('04-ask-list');
-await at(line('ask', 3)); await hl('');
-await p.evaluate(() => { const li = [...document.querySelectorAll('.food li[data-id]')].find((l) => l.querySelector('.name').value === 'Rice cakes'); window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - 260, behavior: 'smooth' }); });
+await at(line('ask', 3)); await hl(''); await focus(false);
+await p.evaluate(() => { const li = [...document.querySelectorAll('.food li[data-id]')].find((l) => l.querySelector('.name').value === 'Rice cakes'); window.scrollTo({ top: li.getBoundingClientRect().top + scrollY - 200, behavior: 'smooth' }); });
 await at(line('ask', 3) + 1.3); await setQty('Rice cakes', 0);
 await at(S.pack.start - 0.3); await setQty('Rice cakes', 9); await hl('');
 
@@ -138,7 +143,7 @@ await at(S.end.start);
 await card(rows(['Next: try it with a real packing group. Always read the label.', 'Made with Claude Code. Synthetic voice. No AI in the app.', 'aayush10shah-tech.github.io/friday-bags']));
 await at(line('end', 0)); await reveal(0);
 await at(line('end', 1)); await reveal(1);
-await at(line('end', 2)); await reveal(2);
+await at(line('end', 1) + 3); await reveal(2);
 await at(tl.duration + 0.6);
 await cdp.send('Page.stopScreencast');
 

@@ -4,7 +4,9 @@ Many schools send bags of food home on Fridays with students who may not have en
 
 Friday Bags takes what's on the shelf and works out what goes in each bag. It splits food fairly, keeps each bag clear of foods that student can't have, uses the oldest food first, and tells you exactly what to ask donors for.
 
-Built for Cosmo Hacks 2026 (Tech for Student & Community Life).
+![The plan: 30 bags, what is missing and what to ask for](submission/screenshots/01-plan.png)
+
+Built for GenHacks 2026.
 
 ## Run it
 
